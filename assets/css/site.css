@@ -511,3 +511,17 @@ main{padding-top:var(--hd-h)}
 }
 .trial__cap{position:absolute;right:10px;bottom:8px;font-size:11px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.3);padding:2px 8px;border-radius:3px}
 .orgpanel{clip-path:none;border-radius:var(--r-card);aspect-ratio:4/3;min-height:260px}
+
+/* 体験会：3枚のイラスト（火・土・対話） */
+.trial__ill{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:inherit;align-content:stretch}
+.trial__ill .ti{position:relative;margin:0;border-radius:calc(var(--r-card) - 2px);overflow:hidden;background:#F7F3EA}
+.trial__ill .ti--main{grid-column:1/-1}
+.trial__ill img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.trial__ill .ti--main img{aspect-ratio:16/10}
+.trial__ill figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:var(--g800);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.trial__ill .ti{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .7s var(--e),transform .7s var(--e)}
+.trial.in .trial__ill .ti{opacity:1;transform:none}
+.trial.in .trial__ill .ti:nth-child(2){transition-delay:.15s}
+.trial.in .trial__ill .ti:nth-child(3){transition-delay:.3s}
+.no-js .trial__ill .ti,html:not(.js) .trial__ill .ti{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.trial__ill .ti{opacity:1;transform:none;transition:none}}
