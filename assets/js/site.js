@@ -73,6 +73,52 @@
       document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
     }
 
+    /* ---- ラインナップ：スクロールで 01→02→03 と重なって出てくる ---- */
+    var stack = document.getElementById('stack');
+    if (stack) {
+      var cards = Array.prototype.slice.call(stack.querySelectorAll('.sv'));
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // 進み具合のバー
+      var nav = document.createElement('div');
+      nav.className = 'stack-nav';
+      nav.setAttribute('aria-hidden', 'true');
+      cards.forEach(function () { nav.appendChild(document.createElement('i')); });
+      stack.parentNode.insertBefore(nav, stack);
+      var bars = nav.querySelectorAll('i');
+
+      if ('IntersectionObserver' in window) {
+        var io3 = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io3.unobserve(e.target); } });
+        }, { threshold: 0.25 });
+        cards.forEach(function (c) { io3.observe(c); });
+      } else {
+        cards.forEach(function (c) { c.classList.add('in'); });
+      }
+
+      var ticking = false;
+      var update = function () {
+        ticking = false;
+        var vh = window.innerHeight;
+        var current = 0;
+        cards.forEach(function (c, i) {
+          var r = c.getBoundingClientRect();
+          if (r.top < vh * 0.6) current = i;
+          if (r.top < vh * 0.82) c.classList.add('in');
+          var next = cards[i + 1];
+          if (!next || reduce) { c.style.transform = ''; c.firstElementChild.style.filter = ''; return; }
+          // 次のカードが下から重なってくる割合（0→1）
+          var nr = next.getBoundingClientRect();
+          var p = Math.min(Math.max((vh - nr.top) / (vh - r.top || 1), 0), 1);
+          c.style.transform = 'scale(' + (1 - p * 0.06).toFixed(4) + ')';
+          c.firstElementChild.style.filter = 'brightness(' + (1 - p * 0.1).toFixed(3) + ')';
+        });
+        bars.forEach(function (b, i) { b.classList.toggle('on', i === current); });
+      };
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+
     /* ---- お問い合わせ：種別を選んだ状態で開く ---- */
     var form = document.getElementById('contact-form');
     if (form) {

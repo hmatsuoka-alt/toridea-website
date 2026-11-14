@@ -38,7 +38,7 @@
           <a href="/service/resoil/sponsor/">法人スポンサー</a>
           <a href="/service/resoil/member/">個人会員</a>
           <a href="/service/camp/">組織の土壌アップデート合宿</a>
-          <a href="/service/organization/">採用をしない組織力強化支援</a>
+          <a href="/service/organization/">トリデア組織サポート</a>
         </div>
       </div>
       <a href="/mission/#company" data-nav="company">会社情報</a>
@@ -55,7 +55,7 @@
     <a href="/service/resoil/sponsor/">法人スポンサー</a>
     <a href="/service/resoil/member/">個人会員</a>
     <a href="/service/camp/">組織の土壌アップデート合宿</a>
-    <a href="/service/organization/">採用をしない組織力強化支援</a>
+    <a href="/service/organization/">トリデア組織サポート</a>
   </div>
   <a href="/mission/#company">会社情報</a>
   <a href="/contact/" class="btn pri">お問い合わせ <span class="ar">→</span></a>
@@ -73,11 +73,12 @@
   <span class="scroll" aria-hidden="true">SCROLL</span>
 </section>
 
-<!-- 2. ミッション本文（短い版：第2段落と最後の段落） -->
+<!-- 2. ミッション本文（全文） -->
 <section class="sec band">
   <div class="wrap narrow">
     <div class="ey rv">Our Mission</div>
     <div class="mtext rv">
+      <p>人は気づくと、ないものに目を向けてしまいます。<br>SNSを開けば誰かの暮らしが目に入り、モノやサービスはあふれ、<br>安心も、快適も、便利も、すでにそろっている。<br>先人たちには想像もつかなかったほど、物質的に豊かになった社会です。</p>
       <p>ないものを数えはじめれば、きりがありません。<br>けれど、あるものに目を向けると、<br>私たちは誰もが、すでに多くのものを受け取っています。<br>自分の才能。暮らしを支えるモノ。共に過ごす仲間。生きている環境。</p>
       <p>私たちトリデアは、あるものに気づくきっかけをつくり、<br>気づいたものを活かし、次の世代へ手渡していきます。<br><span class="strong">足元の土から、働く仲間から、今も未来も心豊かな社会を。</span></p>
     </div>
@@ -93,42 +94,63 @@
       <h2 class="h2 rv">「あるもの」を、形にする3つの取り組み</h2>
       <p class="lead rv">土、受け取っている恩恵、今いる人。それぞれの「あるもの」に目を向ける取り組みです。</p>
     </div>
-    <!-- 共通部品：サービスラインナップのカード3枚（要件書 4章） -->
-<div class="cards">
-  <article class="card rv">
-    <div class="card__ph"><img src="/assets/img/resoil/field-katori-before.jpg" alt="手入れ前の畑（千葉県香取市）" loading="lazy" width="1400" height="1050"><span class="tag">RESOIL PROJECT</span></div>
-    <div class="card__bd">
-      <span class="card__nm">土壌再生プロジェクト</span>
-      <h3>100年後の豊かな土を、今つくる。</h3>
-      <p>耕しすぎず、肥料や農薬に頼らない援農で、豊かな土を育てるプロジェクト。</p>
-      <p class="for">対象<b>法人／個人</b></p>
-      <div class="card__act">
-        <div class="row2">
-          <a href="/service/resoil/sponsor/" class="btn pri">法人スポンサー</a>
-          <a href="/service/resoil/member/" class="btn gh">個人会員</a>
+    <!-- 共通部品：サービスラインナップ（要件書 4章）。
+     スクロールに合わせて 01 → 02 → 03 と1枚ずつ重なって出てくる（.stack / site.js） -->
+<div class="stack" id="stack">
+  <article class="sv" data-no="01" style="--i:0">
+    <div class="sv__in">
+      <div class="sv__vis">
+        <img src="/assets/img/resoil/field-katori-before.jpg" alt="手入れしていく畑（千葉県香取市）" loading="lazy" width="1400" height="1050">
+        <div class="sv__mark"><img src="/assets/img/resoil/official-sponsor-mark.png" alt="TORIDEA 土壌再生プロジェクト 公式スポンサー" width="1180" height="300" loading="lazy"></div>
+      </div>
+      <div class="sv__bd">
+        <div class="sv__no"><b>01</b><span>RESOIL PROJECT</span></div>
+        <p class="sv__nm">土壌再生プロジェクト</p>
+        <h3>100年後の豊かな土を、<br>今つくる。</h3>
+        <p>耕しすぎず、肥料や農薬に頼らない援農で、豊かな土を育てるプロジェクト。</p>
+        <p class="sv__for">対象<b>法人／個人</b></p>
+        <div class="sv__act">
+          <a href="/service/resoil/sponsor/" class="btn pri">法人スポンサー <span class="ar">→</span></a>
+          <a href="/service/resoil/member/" class="btn gh">個人会員 <span class="ar">→</span></a>
         </div>
-        <a href="/contact/?type=trial" data-apply="trial" class="sub">まずは体験会へ →</a>
+        <a href="/contact/?type=trial" data-apply="trial" class="sv__sub">まずは体験会へ →</a>
       </div>
     </div>
   </article>
-  <article class="card rv">
-    <div class="card__ph"><img src="/assets/img/camp/fire-kirimomi.jpg" alt="きりもみ式で火をおこす様子" loading="lazy" width="1100" height="923"><span class="tag">TEAM RETREAT</span></div>
-    <div class="card__bd">
-      <span class="card__nm">組織の土壌アップデート合宿</span>
-      <h3>受け取っているものに気づき、仕事の価値を捉え直す。</h3>
-      <p>経営層から若手までが職場を離れ、火と土に触れて対話する1日（または1泊）。</p>
-      <p class="for">対象<b>法人（1社単位）</b></p>
-      <div class="card__act"><a href="/service/camp/" class="btn pri">詳しく見る <span class="ar">→</span></a></div>
+
+  <article class="sv" data-no="02" style="--i:1">
+    <div class="sv__in">
+      <div class="sv__vis">
+        <img src="/assets/img/camp/gen-kominka-campfire.jpg" alt="夕暮れの古民家の庭で、焚き火を囲んで語り合う人たち（イメージ）" loading="lazy" width="1408" height="340">
+      </div>
+      <div class="sv__bd">
+        <div class="sv__no"><b>02</b><span>TEAM RETREAT</span></div>
+        <p class="sv__nm">組織の土壌アップデート合宿</p>
+        <h3>受け取っているものに気づき、<br>仕事の価値を捉え直す。</h3>
+        <p>経営層から若手までが職場を離れ、火と土に触れて対話する1日（または1泊）。</p>
+        <p class="sv__for">対象<b>法人（1社単位）</b></p>
+        <div class="sv__act"><a href="/service/camp/" class="btn pri">詳しく見る <span class="ar">→</span></a></div>
+      </div>
     </div>
   </article>
-  <article class="card rv">
-    <div class="card__ph"><img src="/assets/img/common/gen-campfire-field.jpg" alt="焚き火を囲んで話す人たち（イメージ）" loading="lazy" width="1500" height="539" style="object-position:80% 50%"><span class="tag">ORGANIZATION</span></div>
-    <div class="card__bd">
-      <span class="card__nm">採用をしない組織力強化支援</span>
-      <h3>足す前に、今いる人の力を活かす。</h3>
-      <p>組織全体の感謝力を高めることを起点にした、組織づくりの支援。</p>
-      <p class="for">対象<b>法人</b></p>
-      <div class="card__act"><a href="/service/organization/" class="btn pri">詳しく見る <span class="ar">→</span></a></div>
+
+  <article class="sv" data-no="03" style="--i:2">
+    <div class="sv__in">
+      <div class="sv__vis sv__vis--logo">
+        <div class="orglogo" role="img" aria-label="TORIDEA 組織サポート">
+          <img src="/logo-white.svg" alt="" width="1000" height="350">
+          <span class="orglogo__bar"></span>
+          <span class="orglogo__tx"><small>ORGANIZATION SUPPORT</small>組織サポート</span>
+        </div>
+      </div>
+      <div class="sv__bd">
+        <div class="sv__no"><b>03</b><span>ORGANIZATION</span></div>
+        <p class="sv__nm">トリデア組織サポート<span>（採用をしない組織力強化支援）</span></p>
+        <h3>足す前に、<br>今いる人の力を活かす。</h3>
+        <p>組織全体の感謝力を高めることを起点にした、組織づくりの支援。</p>
+        <p class="sv__for">対象<b>法人</b></p>
+        <div class="sv__act"><a href="/service/organization/" class="btn pri">詳しく見る <span class="ar">→</span></a></div>
+      </div>
     </div>
   </article>
 </div>
@@ -192,7 +214,7 @@
         <a class="fl sub" href="/service/resoil/sponsor/">土壌再生プロジェクト（法人スポンサー）</a>
         <a class="fl sub" href="/service/resoil/member/">土壌再生プロジェクト（個人会員）</a>
         <a class="fl sub" href="/service/camp/">組織の土壌アップデート合宿</a>
-        <a class="fl sub" href="/service/organization/">採用をしない組織力強化支援</a>
+        <a class="fl sub" href="/service/organization/">トリデア組織サポート</a>
         <a class="fl" href="/contact/">お問い合わせ</a>
         <a class="fl" href="/privacy/">プライバシーポリシー</a>
       </div>
