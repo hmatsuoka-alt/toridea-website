@@ -55,6 +55,30 @@ def fill(text, meta):
     return text
 
 
+LEAD_RE = re.compile(r'(<p class="(?:lead|quote)[^"]*"[^>]*>)(.*?)(</p>)', re.S)
+
+
+def _balanced(seg):
+    opens = re.findall(r"<(a|span|strong|b|em)\b", seg)
+    closes = re.findall(r"</(a|span|strong|b|em)>", seg)
+    return len(opens) == len(closes)
+
+
+def split_sentences(html):
+    """リード文を文ごとに <span class="ss"> で包む。
+    文が行に収まらないときは次の行から始まるので、「〜で伴／走します。」のような不自然な改行を防ぐ。"""
+    def repl(m):
+        inner = m.group(2)
+        if "<br" in inner or 'class="ss"' in inner:
+            return m.group(0)
+        parts = re.split(r"(?<=。)", inner)
+        parts = [p for p in parts if p.strip()]
+        if len(parts) < 2 or not all(_balanced(p) for p in parts):
+            return m.group(0)
+        return m.group(1) + "".join(f'<span class="ss">{p}</span>' for p in parts) + m.group(3)
+    return LEAD_RE.sub(repl, html)
+
+
 def out_path(path):
     path = path.strip("/")
     if path.endswith(".html"):
@@ -64,6 +88,10 @@ def out_path(path):
 
 def main():
     layout = (PARTIALS / "_layout.html").read_text(encoding="utf-8")
+    # CSS/JS の中身が変わったら URL も変わるようにする（ブラウザが古いファイルを使い続けないように）
+    import hashlib
+    asset_ver = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in
+        ("assets/css/site.css", "assets/js/site.js", "assets/js/site-config.js"))).hexdigest()[:8]
     built = []
     for page in sorted(PAGES.rglob("*.html")):
         meta, body = parse_meta(page.read_text(encoding="utf-8"))
@@ -72,9 +100,10 @@ def main():
         meta.setdefault("nav", "")
         meta.setdefault("robots", "index,follow")
         meta["canonical"] = SITE + meta["path"]
+        meta["asset_ver"] = asset_ver
         meta["og_image_abs"] = SITE + meta["og_image"]
         html = layout.replace("<!-- @body -->", body.strip())
-        html = fill(expand(html), meta)
+        html = split_sentences(fill(expand(html), meta))
         # ナビの現在地
         if meta["nav"]:
             html = html.replace(f'data-nav="{meta["nav"]}"', f'data-nav="{meta["nav"]}" aria-current="page"')

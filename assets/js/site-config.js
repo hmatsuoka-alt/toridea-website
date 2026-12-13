@@ -11,14 +11,15 @@
  */
 window.TORIDEA_CONFIG = {
   APPLY_URLS: {
-    sponsor: '/contact/?type=sponsor',
+    partner: '/contact/?type=partner',
     member:  '/contact/?type=member',
     trial:   '/contact/?type=trial',
+    tour:    '/contact/?type=tour',
     camp:    '/contact/?type=camp',
     organization: '/contact/?type=organization'
   },
   PRICES: {
-    sponsor: null,
+    partner: null,
     member:  null
   }
 };
